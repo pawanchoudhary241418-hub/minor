@@ -18,6 +18,20 @@ def production_settings(**overrides):
     return Settings(**values)
 
 
+def test_default_environment_is_production_on_vercel(monkeypatch):
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.delenv("ENVIRONMENT", raising=False)
+
+    assert Settings(_env_file=None).environment == "production"
+
+
+def test_default_environment_is_development_outside_vercel(monkeypatch):
+    monkeypatch.delenv("VERCEL", raising=False)
+    monkeypatch.delenv("ENVIRONMENT", raising=False)
+
+    assert Settings(_env_file=None).environment == "development"
+
+
 @pytest.mark.parametrize("overrides", [
     {"secret_key": "replace-with-secret"},
     {"database_url": "sqlite:///production.db"},

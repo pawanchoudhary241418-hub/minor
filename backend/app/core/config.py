@@ -17,6 +17,10 @@ def _running_on_vercel() -> bool:
     return os.getenv("VERCEL") == "1"
 
 
+def _default_environment() -> str:
+    return "production" if _running_on_vercel() else "development"
+
+
 def _normalize_database_url(url: str) -> str:
     cleaned = url.strip()
     if cleaned.startswith("postgres://"):
@@ -51,7 +55,7 @@ class Settings(BaseSettings):
 
     app_name: str = "Udyam Setu Backend"
     app_version: str = "0.1.0"
-    environment: str = "development"
+    environment: str = Field(default_factory=_default_environment)
     database_url: str = Field(default_factory=_default_database_url, repr=False)
     secret_key: str = Field(default="", repr=False)
     access_token_expire_minutes: int = Field(default=10, ge=10, le=10)

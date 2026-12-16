@@ -11,7 +11,7 @@ The demo account, 13 business categories, 22 business ideas, and 5 government sc
 
 ## Deploy on Vercel
 
-This repository is structured for zero-config Vercel deployment:
+This repository is configured for Vercel:
 
 - `public/` — static frontend (`index.html`, `frontend/*.js`, `assets/*`) served via Vercel CDN.
 - `api/index.py` — Vercel Python Serverless Function wrapping the FastAPI backend (`backend/app`).
@@ -20,13 +20,16 @@ This repository is structured for zero-config Vercel deployment:
 
 ### Steps to Deploy
 
-1. Import or deploy the `udyamsetu-main` project folder (the folder containing `vercel.json`) in Vercel.
-2. *(Optional but recommended for persistent storage across cold starts)* Set these Environment Variables in **Vercel Project Settings -> Environment Variables**:
-   - `DATABASE_URL`: A PostgreSQL connection string (e.g., Neon, Supabase, or Vercel Postgres). If omitted, Vercel runs with an ephemeral `/tmp/udyam_setu.db` SQLite database.
-   - `SECRET_KEY`: A random 32+ character signing key for JWT sessions.
-   - `GEMINI_API_KEY`: Optional Google Gemini API key to enable AI Assistant & AI Business Plan generation.
-   - `ENVIRONMENT`: `production`
-3. Deploy — Vercel serves the frontend at `/` and the FastAPI backend at `/api/v1/*`.
+1. Import this GitHub repository into Vercel and leave **Root Directory** at the repository root (the directory containing `vercel.json`).
+2. Set these values in **Vercel Project Settings -> Environment Variables** for Production (and Preview if needed):
+   - `DATABASE_URL`: A PostgreSQL connection string from a managed provider (for example Neon or Supabase). Without it, the app uses `/tmp/udyam_setu.db`, which is temporary and can lose data between serverless instances.
+   - `SECRET_KEY`: A random signing key of at least 32 characters for JWT sessions.
+   - `GEMINI_API_KEY`: Optional Google Gemini API key for AI Assistant and AI Business Plan generation.
+   - `ENVIRONMENT`: `production`. The app also defaults to production when Vercel sets `VERCEL=1`.
+3. Leave custom Build Command and Output Directory unset so Vercel can detect the Python function and root `requirements.txt`.
+4. Deploy. The frontend is served from `/`; the FastAPI endpoints are under `/api/v1/`. Check `/api/v1/health` after deployment.
+
+The app can start without a database service for a temporary demo, but persistent PostgreSQL and a configured `SECRET_KEY` are required for reliable production data and sessions.
 
 ## Run Locally (Windows PowerShell)
 
