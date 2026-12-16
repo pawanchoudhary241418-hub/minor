@@ -16,7 +16,7 @@ This repository is configured for Vercel:
 - `public/` — static frontend (`index.html`, `frontend/*.js`, `assets/*`) served via Vercel CDN.
 - `api/index.py` — Vercel Python Serverless Function wrapping the FastAPI backend (`backend/app`).
 - `requirements.txt` — Python runtime dependencies installed by Vercel.
-- `vercel.json` — rewrites `/api/*` to `/api/index` and maps legacy HTML/asset paths.
+- `vercel.json` — rewrites `/api/*` to the `/api` function and maps legacy HTML/asset paths.
 
 ### Steps to Deploy
 

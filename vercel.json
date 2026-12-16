@@ -5,7 +5,7 @@
     { "source": "/frontend.html", "destination": "/index.html" },
     { "source": "/frontend.html.html", "destination": "/index.html" },
     { "source": "/frontend/assets/(.*)", "destination": "/assets/$1" },
-    { "source": "/api/(.*)", "destination": "/api/index" }
+    { "source": "/api/(.*)", "destination": "/api" }
   ],
   "functions": {
     "api/index.py": {
