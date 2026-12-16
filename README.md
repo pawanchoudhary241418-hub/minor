@@ -20,7 +20,7 @@ This repository is configured for Vercel:
 
 ### Steps to Deploy
 
-1. Import this GitHub repository into Vercel and leave **Root Directory** at the repository root (the directory containing `vercel.json`).
+1. Import this GitHub repository into Vercel as one standalone project, not as multiple Services. Leave **Root Directory** at the repository root (the directory containing `vercel.json`); the root project combines the static frontend and API function.
 2. Set these values in **Vercel Project Settings -> Environment Variables** for Production (and Preview if needed):
    - `DATABASE_URL`: A PostgreSQL connection string from a managed provider (for example Neon or Supabase). Without it, the app uses `/tmp/udyam_setu.db`, which is temporary and can lose data between serverless instances.
    - `SECRET_KEY`: A random signing key of at least 32 characters for JWT sessions.
