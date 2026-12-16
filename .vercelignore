@@ -1,0 +1,17 @@
+.venv/
+backend/.venv/
+backend/.env
+backend/*.db
+backend/*.sqlite
+backend/*.sqlite3
+backend/tests/
+backend/alembic/
+backend/alembic.ini
+frontend/__pycache__/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+*.pyc
+*.pyo
+README.md
